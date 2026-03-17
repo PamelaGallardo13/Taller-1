@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Rol de la Enfermería en Chile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .slide-enter {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar / Navigation -->
+    <aside class="w-full md:w-72 bg-blue-900 text-white flex flex-col shadow-2xl z-20 transition-all duration-300">
+        <div class="p-6 bg-blue-950 flex items-center gap-3">
+            <i data-lucide="activity" class="w-8 h-8 text-teal-400"></i>
+            <h1 class="text-xl font-bold leading-tight">Taller<br><span class="text-teal-400 font-light">Enfermería Chile</span></h1>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 px-3">
+                <li><button onclick="nav(0)" id="btn-0" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors bg-blue-800 font-semibold"><i data-lucide="layout-dashboard" class="w-5 h-5"></i> 1. Introducción</button></li>
+                <li><button onclick="nav(1)" id="btn-1" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors opacity-80"><i data-lucide="scale" class="w-5 h-5"></i> 2. Marco Legal</button></li>
+                <li><button onclick="nav(2)" id="btn-2" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors opacity-80"><i data-lucide="network" class="w-5 h-5"></i> 3. 4 Dimensiones</button></li>
+                <li><button onclick="nav(3)" id="btn-3" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors opacity-80"><i data-lucide="shield-check" class="w-5 h-5"></i> 4. Liderazgo (GES/PNI)</button></li>
+                <li><button onclick="nav(4)" id="btn-4" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors opacity-80"><i data-lucide="map-pin" class="w-5 h-5"></i> 5. Caso Arica</button></li>
+                <li><button onclick="nav(5)" id="btn-5" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 hover:bg-blue-800 transition-colors opacity-80"><i data-lucide="users" class="w-5 h-5"></i> 6. Transculturalidad</button></li>
+            </ul>
+        </nav>
+
+        <div class="p-4 text-xs text-blue-300 border-t border-blue-800 text-center">
+            Módulo de Formación Profesional
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 relative overflow-y-auto bg-[url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop')] bg-cover bg-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-50/90 backdrop-blur-sm z-0"></div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto p-6 md:p-12 h-full flex flex-col justify-center">
+            
+            <!-- SLIDE 0: INTRODUCCIÓN -->
+            <section id="slide-0" class="slide slide-enter space-y-8">
+                <div class="inline-block px-4 py-1 rounded-full bg-blue-100 text-blue-800 font-semibold text-sm mb-4">Módulo 1</div>
+                <h2 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    El Rol de la Enfermería <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">en el Modelo de Salud Chileno</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl leading-relaxed">
+                    Un análisis integral del paradigma sociosanitario, desde la gestión macroestructural hasta el cuidado comunitario y transcultural en la red de salud.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mt-10">
+                    <div class="glass-card p-6 rounded-2xl shadow-lg border-t-4 border-blue-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 bg-blue-100 rounded-lg text-blue-600"><i data-lucide="building-2"></i></div>
+                            <h3 class="text-xl font-bold">El Sistema Mixto</h3>
+                        </div>
+                        <p class="text-slate-600">Dualidad estructural entre el sector público (<strong class="text-slate-800">FONASA</strong>) y privado (<strong class="text-slate-800">ISAPRES</strong>). La gran mayoría se atiende en la red estatal, exigiendo alta capacidad de gestión.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl shadow-lg border-t-4 border-teal-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 bg-teal-100 rounded-lg text-teal-600"><i data-lucide="heart-pulse"></i></div>
+                            <h3 class="text-xl font-bold">Modelo MAIS</h3>
+                        </div>
+                        <p class="text-slate-600">Transición hacia el <strong class="text-slate-800">Modelo de Atención Integral en Salud Familiar y Comunitaria</strong>. Ruptura con el enfoque biomédico hospitalocéntrico.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 1: MARCO LEGAL -->
+            <section id="slide-1" class="slide hidden space-y-6">
+                <div class="inline-block px-4 py-1 rounded-full bg-indigo-100 text-indigo-800 font-semibold text-sm mb-2">Módulo 2</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Autonomía y Marco Legal</h2>
+                <p class="text-lg text-slate-600 mb-8">El Estado chileno dotó a la profesión de una autonomía jurídica irrenunciable, transformándola en una disciplina científica legalmente delimitada.</p>
+
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-6 items-start hover:shadow-md transition-shadow">
+                        <div class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg md:w-32 text-center shrink-0">Art. 113</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Código Sanitario (1997)</h3>
+                            <p class="text-slate-600 mt-2">Establece taxativamente que los servicios de la enfermera comprenden la <strong class="text-indigo-600">"gestión del cuidado"</strong>. Define un monopolio jurisdiccional y separa el cuidado del acto médico diagnóstico.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-6 items-start hover:shadow-md transition-shadow">
+                        <div class="bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg md:w-32 text-center shrink-0">Ley 19.937</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Autoridad Sanitaria (2004)</h3>
+                            <p class="text-slate-600 mt-2">Exige la "gestión del cuidado" como requisito estructural para que los hospitales sean <strong>Establecimientos Autogestionados en Red (EAR)</strong>. Eleva la enfermería al nivel gerencial macroestructural.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-6 items-start hover:shadow-md transition-shadow">
+                        <div class="bg-indigo-400 text-white font-bold py-2 px-4 rounded-lg md:w-32 text-center shrink-0">Norma 19</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">MINSAL (2007)</h3>
+                            <p class="text-slate-600 mt-2">Obliga a los hospitales a crear <strong>Subdirecciones de Gestión del Cuidado</strong>, posicionando a la enfermera en la primera línea jerárquica de la dirección hospitalaria.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: 4 DIMENSIONES -->
+            <section id="slide-2" class="slide hidden space-y-6">
+                <div class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm mb-2">Módulo 3</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-8">Las 4 Dimensiones del Quehacer</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Asistencial -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-rose-500 group hover:-translate-y-1 transition-transform">
+                        <i data-lucide="stethoscope" class="w-10 h-10 text-rose-500 mb-4"></i>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">1. Función Asistencial</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Provisión directa e ininterrumpida de cuidados. En APS, ejecución de controles de ciclo vital (niño sano, cardiovascular). Garantiza la transición del paciente sin fragmentaciones entre hogar, CESFAM y hospital.</p>
+                    </div>
+                    
+                    <!-- Administrativa -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-amber-500 group hover:-translate-y-1 transition-transform">
+                        <i data-lucide="briefcase" class="w-10 h-10 text-amber-500 mb-4"></i>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">2. Función Administrativa</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Macrogestión sanitaria. Coordinación de turnos (supervisión TENS Art. 112 B), optimización de camas hospitalarias, control de bioseguridad y negociación de presupuestos como Enfermera Gestora.</p>
+                    </div>
+
+                    <!-- Educativa -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-sky-500 group hover:-translate-y-1 transition-transform">
+                        <i data-lucide="graduation-cap" class="w-10 h-10 text-sky-500 mb-4"></i>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">3. Función Educativa</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Tránsito de la coerción al empoderamiento comunitario. Alfabetización en salud para crear un paciente "coproductor". Incluye talleres MAIS, prevención y fomento de estilos de vida sostenibles.</p>
+                    </div>
+
+                    <!-- Investigativa -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-purple-500 group hover:-translate-y-1 transition-transform">
+                        <i data-lucide="microscope" class="w-10 h-10 text-purple-500 mb-4"></i>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">4. Función Investigativa</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Generación de un cuerpo de conocimiento propio para preservar la autonomía jurídica. Práctica basada en la evidencia, respaldada por la evaluación nacional de competencias (ENENF).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: LIDERAZGO -->
+            <section id="slide-3" class="slide hidden h-full flex flex-col justify-center">
+                <div class="inline-block px-4 py-1 rounded-full bg-orange-100 text-orange-800 font-semibold text-sm mb-2 w-max">Módulo 4</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Liderazgo Sociopolítico</h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-4xl">La conducción operativa de los pilares del Ministerio de Salud requiere un andamiaje administrativo riguroso liderado por profesionales de enfermería.</p>
+                
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1 bg-gradient-to-br from-blue-900 to-blue-700 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
+                        <i data-lucide="file-check-2" class="w-32 h-32 absolute -bottom-6 -right-6 opacity-10"></i>
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="shield-alert"></i> Garantías GES</h3>
+                        <ul class="space-y-3 text-blue-100">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-teal-400 shrink-0 mt-0.5"></i> Verificación y notificación de patologías aseguradas.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-teal-400 shrink-0 mt-0.5"></i> Coordinación de derivaciones oportunas para evitar vencimiento de plazos legales.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-teal-400 shrink-0 mt-0.5"></i> Rescate telefónico y domiciliario de pacientes que abandonan sus terapias.</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex-1 bg-gradient-to-br from-teal-600 to-emerald-700 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
+                        <i data-lucide="syringe" class="w-32 h-32 absolute -bottom-6 -right-6 opacity-10"></i>
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="activity"></i> Programa Inmunizaciones (PNI)</h3>
+                        <ul class="space-y-3 text-teal-50">
+                            <li class="flex items-start gap-2"><i data-lucide="thermometer-snowflake" class="w-5 h-5 text-yellow-300 shrink-0 mt-0.5"></i> Control estricto de la cadena de frío y preservación del patrimonio estatal.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="calendar-check" class="w-5 h-5 text-yellow-300 shrink-0 mt-0.5"></i> Planificación anual de demanda de vacunas e insumos.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-300 shrink-0 mt-0.5"></i> Farmacovigilancia de eventos adversos (ESAVI) y campañas extramurales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: CASO ARICA -->
+            <section id="slide-4" class="slide hidden h-full flex flex-col justify-center">
+                <div class="inline-block px-4 py-1 rounded-full bg-red-100 text-red-800 font-semibold text-sm mb-2 w-max">Módulo 5</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-2">Desafíos Territoriales</h2>
+                <h3 class="text-xl text-slate-600 mb-8 font-medium">Análisis de Caso: Región de Arica y Parinacota</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center">
+                        <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="bug" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Vigilancia Epidemiológica</h4>
+                        <p class="text-sm text-slate-600">Presión transfronteriza y cambio climático. Control de brotes de <strong>Dengue importado</strong> (14 casos - SE44). Exige triage estricto y control de vectores.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center relative overflow-hidden">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="briefcase-off" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">31.3% Informalidad</h4>
+                        <p class="text-sm text-slate-600">Altísima ocupación informal (4.7pp sobre media nacional). Sobrecarga a FONASA Tramo A. Fuga constante de profesionales a mineras.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center">
+                        <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Salud Mental Comunitaria</h4>
+                        <p class="text-sm text-slate-600">Déficit de psiquiatras. Aplicación del <strong>Programa mhGAP (OMS)</strong>. Enfermería actúa como "gatekeeper" para pesquisar riesgo suicida en APS.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: TRANSCULTURALIDAD -->
+            <section id="slide-5" class="slide hidden h-full flex flex-col justify-center">
+                <div class="inline-block px-4 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold text-sm mb-2 w-max">Módulo 6</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Enfermería Transcultural</h2>
+                
+                <div class="flex flex-col lg:flex-row items-center gap-10">
+                    <div class="flex-1 space-y-6">
+                        <p class="text-lg text-slate-600">
+                            La legitimidad del modelo MAIS requiere la integración de las cosmovisiones originarias. En Arica y Parinacota, el <strong>35.7% de la población es Aymara</strong>.
+                        </p>
+                        
+                        <div class="bg-white border-l-4 border-yellow-400 p-6 rounded-r-xl shadow-md">
+                            <h4 class="font-bold text-slate-800 text-xl flex items-center gap-2 mb-3">
+                                <i data-lucide="leaf" class="text-yellow-600"></i> Programa PESPI
+                            </h4>
+                            <ul class="space-y-4 text-slate-600">
+                                <li><strong>Medicina Complementaria:</strong> Coordinación de atenciones con terapeutas tradicionales Aymaras (<span class="italic text-yellow-700">yatiris, quilliris</span>). Uso del Vademécum de Hierbas.</li>
+                                <li><strong>Parto Transcultural:</strong> Programa <span class="italic text-yellow-700">Utasanjam usuña</span>. Entrega protocolizada de la placenta para ritos de enterramiento ("Pachamama") en el Hospital Regional.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-1/3 glass-card p-6 rounded-2xl border border-slate-200 text-center shadow-lg">
+                        <i data-lucide="globe" class="w-16 h-16 text-blue-500 mx-auto mb-4"></i>
+                        <h4 class="font-bold text-xl mb-2">Etnoenfermería</h4>
+                        <p class="text-sm text-slate-600">
+                            Validación de prácticas milenarias que abordan la dimensión espiritual del proceso salud-enfermedad. La salud como un derecho multicultural.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Presenter Controls -->
+        <div class="absolute bottom-6 right-6 z-20 flex gap-2">
+            <button onclick="prevSlide()" class="bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-full shadow-lg transition-transform hover:scale-110">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-full shadow-lg transition-transform hover:scale-110">
+                <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Initialize lucide icons
+        lucide.createIcons();
+
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function nav(index) {
+            // Hide all
+            for (let i = 0; i < totalSlides; i++) {
+                document.getElementById(`slide-${i}`).classList.add('hidden');
+                document.getElementById(`slide-${i}`).classList.remove('slide-enter');
+                
+                // Reset buttons
+                const btn = document.getElementById(`btn-${i}`);
+                btn.classList.remove('bg-blue-800', 'font-semibold');
+                btn.classList.add('opacity-80');
+            }
+
+            // Show active
+            const activeSlide = document.getElementById(`slide-${index}`);
+            activeSlide.classList.remove('hidden');
+            // Trigger reflow for animation
+            void activeSlide.offsetWidth; 
+            activeSlide.classList.add('slide-enter');
+
+            // Highlight button
+            const activeBtn = document.getElementById(`btn-${index}`);
+            activeBtn.classList.add('bg-blue-800', 'font-semibold');
+            activeBtn.classList.remove('opacity-80');
+
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                nav(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                nav(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
